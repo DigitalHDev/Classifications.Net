@@ -434,8 +434,15 @@ public partial class Home
                 batchState.PollCount = pollCount;
                 batchState.LastPolledAt = DateTime.UtcNow;
 
+                if (status.BatchStats != null)
+                {
+                    batchState.GeminiTotalRequests = status.BatchStats.TotalRequests;
+                    batchState.GeminiSucceededRequests = status.BatchStats.CompletedRequests;
+                    batchState.GeminiFailedRequests = status.BatchStats.FailedRequests;
+                }
+
                 var statsInfo = status.BatchStats != null
-                    ? $" ({status.BatchStats.CompletedRequests}/{status.BatchStats.TotalRequests})"
+                    ? $" ({status.BatchStats.CompletedRequests + status.BatchStats.FailedRequests}/{status.BatchStats.TotalRequests})"
                     : "";
                 currentFileName = $"Batch status: {status.State ?? "unknown"}{statsInfo} (poll #{pollCount})";
                 batchState.CurrentStatusMessage = currentFileName;

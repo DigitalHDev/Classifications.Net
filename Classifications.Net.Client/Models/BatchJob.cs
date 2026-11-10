@@ -447,6 +447,21 @@ public class BatchProcessingState
     /// Number of files uploaded to Gemini File API (for progress tracking during upload phase)
     /// </summary>
     public int UploadedFilesCount { get; set; }
+
+    /// <summary>
+    /// Total requests in the Gemini batch job, as reported by batchStats (0 until Gemini reports it)
+    /// </summary>
+    public int GeminiTotalRequests { get; set; }
+
+    /// <summary>
+    /// Requests Gemini has finished successfully, as reported by batchStats
+    /// </summary>
+    public int GeminiSucceededRequests { get; set; }
+
+    /// <summary>
+    /// Requests Gemini has finished with an error, as reported by batchStats
+    /// </summary>
+    public int GeminiFailedRequests { get; set; }
     
     /// <summary>
     /// Line mapping for correlating JSONL output lines to files (for C#-based result parsing)

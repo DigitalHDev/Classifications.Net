@@ -73,6 +73,32 @@
                 @* Polling status (during waiting phase) *@
                 @if (BatchState.CurrentPhase == TrueBatchPhase.WaitingForCompletion)
                 {
+                    @if (BatchState.GeminiTotalRequests > 0)
+                    {
+                        var succeededPercent = BatchState.GeminiSucceededRequests * 100.0 / BatchState.GeminiTotalRequests;
+                        var failedPercent = BatchState.GeminiFailedRequests * 100.0 / BatchState.GeminiTotalRequests;
+                        var processed = BatchState.GeminiSucceededRequests + BatchState.GeminiFailedRequests;
+                        var classifyPercent = (int)Math.Round(processed * 100.0 / BatchState.GeminiTotalRequests);
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <small class="text-muted">Classification Progress</small>
+                                <small class="text-muted">
+                                    @processed / @BatchState.GeminiTotalRequests files (@classifyPercent%)
+                                    @if (BatchState.GeminiFailedRequests > 0)
+                                    {
+                                        <span class="text-danger ms-1">@BatchState.GeminiFailedRequests failed</span>
+                                    }
+                                </small>
+                            </div>
+                            <div class="progress" style="height: 15px;">
+                                <div class="progress-bar progress-bar-classify" style="width: @(succeededPercent.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))%"></div>
+                                @if (BatchState.GeminiFailedRequests > 0)
+                                {
+                                    <div class="progress-bar progress-bar-failed" style="width: @(failedPercent.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))%"></div>
+                                }
+                            </div>
+                        </div>
+                    }
                     <div class="alert alert-info py-2 mb-3">
                         <div class="d-flex align-items-center gap-2">
                             <div class="spinner-border spinner-border-sm" style="width: 1rem; height: 1rem;"></div>
@@ -81,6 +107,10 @@
                         <small class="d-block mt-1 text-muted">
                             Poll #@BatchState.PollCount | 
                             Last checked: @(BatchState.LastPolledAt?.ToString("HH:mm:ss") ?? "N/A")
+                            @if (BatchState.GeminiTotalRequests == 0)
+                            {
+                                <span> | Gemini has not reported progress yet</span>
+                            }
                         </small>
                     </div>
                 }

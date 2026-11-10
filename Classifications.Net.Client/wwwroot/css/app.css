@@ -191,6 +191,15 @@ a:hover {
     font-weight: 500;
 }
 
+/* Batch classification progress (distinct from the teal upload bar) */
+.progress-bar.progress-bar-classify {
+    background: linear-gradient(90deg, #4c3fb0 0%, #7b6fd6 100%);
+}
+
+.progress-bar.progress-bar-failed {
+    background: #c0392b;
+}
+
 /* Stats cards */
 .stat-card {
     background: var(--card-bg);
